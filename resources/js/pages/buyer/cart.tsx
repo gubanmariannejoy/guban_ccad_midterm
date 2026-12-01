@@ -65,7 +65,7 @@ function CartLine({ item }: { item: CartItem }) {
                         id={`quantity-${item.id}`}
                         type="number"
                         min="1"
-                        max={Math.max(item.quantity_available, 1)}
+                        max={Math.max(Math.min(item.quantity_available, 100), 1)}
                         className="w-20"
                         value={form.data.quantity}
                         onChange={(event) => form.setData('quantity', event.target.value)}
@@ -153,9 +153,10 @@ export default function BuyerCart({ items, buyer }: { items: CartItem[]; buyer: 
                                 <Input
                                     id="buyer-contact"
                                     type="tel"
-                                    placeholder="+639171234567"
+                                    placeholder="09XXXXXXXXX"
+                                    inputMode="numeric"
                                     value={form.data.contact_no}
-                                    onChange={(event) => form.setData('contact_no', event.target.value)}
+                                    onChange={(event) => form.setData('contact_no', event.target.value.replace(/\D/g, ''))}
                                     required
                                 />
                                 <InputError message={form.errors.contact_no} />
@@ -191,6 +192,7 @@ export default function BuyerCart({ items, buyer }: { items: CartItem[]; buyer: 
                                         ref={dispatchDateRef}
                                         id="dispatch-date"
                                         type="date"
+                                        className="[&::-webkit-calendar-picker-indicator]:hidden"
                                         min={new Date().toISOString().slice(0, 10)}
                                         max="2027-12-31"
                                         value={form.data.dispatch_date}

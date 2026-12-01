@@ -14,7 +14,14 @@ abstract class BuyerCartItemRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'quantity' => ['required', 'integer', 'min:1', 'max:100000'],
+            'quantity' => ['required', 'integer', 'min:1', 'max:100'],
+        ];
+    }
+
+    public function messages(): array
+    {
+        return [
+            'quantity.max' => 'Quantity cannot exceed 100.',
         ];
     }
 }

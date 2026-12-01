@@ -10,6 +10,8 @@ use Illuminate\Validation\ValidationException;
 
 class BuyerShopService
 {
+    private const MAX_CART_QUANTITY = 100;
+
     public function __construct(
         private readonly NurserySaleService $sales
     ) {}
@@ -79,6 +81,12 @@ class BuyerShopService
         $cart = $session->get('buyer_cart', []);
         $quantity = (int) ($cart[$plant->id] ?? 0) + $quantityToAdd;
 
+        if ($quantity > self::MAX_CART_QUANTITY) {
+            throw ValidationException::withMessages([
+                'quantity' => 'A maximum of 100 of each plant can be ordered.',
+            ]);
+        }
+
         if ($quantity > $available) {
             throw ValidationException::withMessages([
                 'quantity' => 'The requested quantity exceeds the available stock.',
@@ -91,6 +99,12 @@ class BuyerShopService
 
     public function updateCart(Store $session, PlantSpecies $plant, int $quantity): void
     {
+        if ($quantity > self::MAX_CART_QUANTITY) {
+            throw ValidationException::withMessages([
+                'quantity' => 'A maximum of 100 of each plant can be ordered.',
+            ]);
+        }
+
         $available = (int) ($plant->inventory?->quantity_available ?? 0);
 
         if ($quantity > $available) {
@@ -128,6 +142,12 @@ class BuyerShopService
 
         foreach ($cart as $plantId => $quantity) {
             $plant = $plants->get($plantId);
+
+            if ((int) $quantity > self::MAX_CART_QUANTITY) {
+                throw ValidationException::withMessages([
+                    'cart' => 'A maximum of 100 of each plant can be ordered.',
+                ]);
+            }
 
             if (! $plant || (int) ($plant->inventory?->quantity_available ?? 0) < (int) $quantity) {
                 throw ValidationException::withMessages([

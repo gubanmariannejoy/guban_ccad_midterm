@@ -208,7 +208,7 @@ export default function CreateNurserySale({ buyers, plants, sale }: { buyers: Bu
                                         id={`quantity-${index}`}
                                         type="number"
                                         min="1"
-                                        max="100000"
+                                        max="100"
                                         value={item.quantity_bought}
                                         onChange={(event) => updateItem(index, 'quantity_bought', Number(event.target.value))}
                                         required

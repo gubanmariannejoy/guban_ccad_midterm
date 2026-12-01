@@ -115,7 +115,7 @@ export default function BrowsePlants({ plants, search }: { plants: PlantPage; se
                                                 name="quantity"
                                                 type="number"
                                                 min="1"
-                                                max={plant.inventory?.quantity_available ?? 1}
+                                                max={Math.min(plant.inventory?.quantity_available ?? 1, 100)}
                                                 defaultValue="1"
                                                 className="w-24"
                                                 aria-label={`Quantity of ${plant.plant_name}`}

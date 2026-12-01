@@ -33,6 +33,13 @@ interface NurserySalesPage {
     }[];
 }
 
+const formatDispatchDate = (value: string) => {
+    const [year, month, day] = value.slice(0, 10).split('-').map(Number);
+    const date = new Date(year, month - 1, day);
+
+    return Number.isNaN(date.getTime()) ? 'Invalid Date' : date.toLocaleDateString();
+};
+
 export default function NurserySalesIndex({ sales }: { sales: NurserySalesPage }) {
     const { auth } = usePage<SharedData>().props;
     const isAdmin = auth.user.role === 'admin';
@@ -96,7 +103,7 @@ export default function NurserySalesIndex({ sales }: { sales: NurserySalesPage }
                                     </td>
                                     <td className="px-4 py-4">
                                         <div>
-                                            {sale.dispatch_date ? new Date(`${sale.dispatch_date}T00:00:00`).toLocaleDateString() : 'Not scheduled'}
+                                            {sale.dispatch_date ? formatDispatchDate(sale.dispatch_date) : 'Not scheduled'}
                                         </div>
                                         <div className="text-muted-foreground mt-1 text-xs">{sale.payment_method}</div>
                                     </td>

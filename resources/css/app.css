@@ -153,6 +153,11 @@
         @apply border-border;
     }
 
+    input[type='date']::-webkit-calendar-picker-indicator {
+        display: none;
+        -webkit-appearance: none;
+    }
+
     body {
         @apply bg-background text-foreground;
     }

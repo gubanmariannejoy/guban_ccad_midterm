@@ -23,6 +23,12 @@ interface Plant {
 
 const breadcrumbs: BreadcrumbItem[] = [{ title: 'Dashboard', href: '/dashboard' }];
 const peso = (amount: number | string) => new Intl.NumberFormat('en-PH', { style: 'currency', currency: 'PHP' }).format(Number(amount));
+const formatDispatchDate = (value: string) => {
+    const [year, month, day] = value.slice(0, 10).split('-').map(Number);
+    const date = new Date(year, month - 1, day);
+
+    return Number.isNaN(date.getTime()) ? 'Invalid Date' : date.toLocaleDateString();
+};
 
 export default function BuyerDashboard({
     sales,
@@ -139,7 +145,7 @@ export default function BuyerDashboard({
                                             <p className="text-muted-foreground text-sm">
                                                 {sale.sale_items_count} {sale.sale_items_count === 1 ? 'item' : 'items'}
                                                 {sale.dispatch_date
-                                                    ? ` · Dispatch ${new Date(`${sale.dispatch_date}T00:00:00`).toLocaleDateString()}`
+                                                    ? ` · Dispatch ${formatDispatchDate(sale.dispatch_date)}`
                                                     : ' · Dispatch not scheduled'}
                                             </p>
                                         </div>

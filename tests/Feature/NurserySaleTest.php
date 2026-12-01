@@ -232,6 +232,50 @@ class NurserySaleTest extends TestCase
 
     }
 
+    public function test_sale_item_quantity_cannot_exceed_100_on_create_or_update(): void
+    {
+        $this->actingAs(User::factory()->create(['role' => 'admin']));
+        $buyer = $this->createBuyer();
+        $plant = app(PlantSpeciesService::class)->createPlantSpecies([
+            'plant_name' => 'Rose',
+            'botanical_name' => 'Rosa rubiginosa',
+            'pot_size' => 'S-10cm',
+            'unit_price' => 150,
+        ]);
+        $saleData = [
+            'user_id' => $buyer->id,
+            'payment_method' => 'Cash',
+            'discount_rate' => 0,
+            'items' => [[
+                'plant_species_id' => $plant->id,
+                'quantity_bought' => 101,
+            ]],
+        ];
+
+        $this->post(route('nursery-sales.store'), $saleData)
+            ->assertSessionHasErrors('items.0.quantity_bought');
+        $this->assertDatabaseCount('nursery_sales', 0);
+
+        $saleData['items'][0]['quantity_bought'] = 100;
+        $this->post(route('nursery-sales.store'), $saleData)
+            ->assertRedirect(route('nursery-sales.index'));
+
+        $sale = NurserySale::query()->firstOrFail();
+        $this->assertDatabaseHas('sale_items', [
+            'nursery_sale_id' => $sale->id,
+            'quantity_bought' => 100,
+        ]);
+
+        $saleData['items'][0]['quantity_bought'] = 101;
+        $this->put(route('nursery-sales.update', $sale->id), $saleData)
+            ->assertSessionHasErrors('items.0.quantity_bought');
+
+        $this->assertDatabaseHas('sale_items', [
+            'nursery_sale_id' => $sale->id,
+            'quantity_bought' => 100,
+        ]);
+    }
+
     public function test_pending_sales_can_be_edited_and_deleted(): void
     {
         $this->withoutVite();

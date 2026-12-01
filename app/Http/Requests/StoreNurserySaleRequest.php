@@ -40,7 +40,7 @@ class StoreNurserySaleRequest extends FormRequest
                 'required',
                 'integer',
                 'min:1',
-                'max:100000',
+                'max:100',
             ],
         ];
     }
@@ -57,7 +57,7 @@ class StoreNurserySaleRequest extends FormRequest
             'items.min' => 'A sale must contain at least one plant.',
             'items.*.plant_species_id.distinct' => 'A plant can only be listed once per sale.',
             'items.*.quantity_bought.min' => 'Quantity must be at least one.',
-            'items.*.quantity_bought.max' => 'Quantity cannot exceed 100,000.',
+            'items.*.quantity_bought.max' => 'Quantity cannot exceed 100.',
             'items.*.plant_species_id.exists' => 'One or more selected plants do not exist.',
         ];
     }
