@@ -119,7 +119,7 @@ export default function CreateNurserySale({ buyers, plants, sale }: { buyers: Bu
                             onChange={(event) => setData('payment_method', event.target.value)}
                         >
                             <option>Cash</option>
-                            <option>GCash</option>
+                            {sale && <option>GCash</option>}
                         </select>
                         <InputError message={errors.payment_method} />
                     </div>

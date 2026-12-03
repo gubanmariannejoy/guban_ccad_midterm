@@ -36,10 +36,15 @@ const adminNavItems: NavItem[] = [
 ];
 
 export function AppSidebar() {
-    const { auth } = usePage<SharedData>().props;
+    const { auth, pendingBuyerApprovals } = usePage<SharedData>().props;
     const mainNavItems =
         auth.user.role === 'admin'
-            ? [dashboardNavItem, ...adminNavItems]
+            ? [
+                  dashboardNavItem,
+                  ...adminNavItems.map((item) =>
+                      item.title === 'Buyers' ? { ...item, badge: pendingBuyerApprovals } : item,
+                  ),
+              ]
             : [
                   dashboardNavItem,
                   { title: 'Browse Plants', url: '/plants', icon: Sprout },

@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\BuyerController;
+use App\Http\Controllers\BuyerApprovalController;
 use App\Http\Controllers\BuyerShopController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\NurserySaleController;
@@ -23,6 +24,9 @@ Route::middleware('auth')->group(function () {
     Route::get('/dashboard', DashboardController::class)->name('dashboard');
 
     Route::middleware('role:admin')->group(function () {
+        Route::patch('buyer-approvals/{buyer}/approve', [BuyerApprovalController::class, 'approve'])
+            ->name('buyer-approvals.approve');
+
         Route::resource('buyers', BuyerController::class)
             ->only(['index', 'create', 'store', 'edit', 'update', 'destroy']);
 

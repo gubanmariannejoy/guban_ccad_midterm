@@ -33,6 +33,8 @@ class NurserySaleService
         $sale = NurserySale::with('saleItems') // need further optimization
             ->findOrFail($id);
 
+        abort_if($sale->status === 'completed', 404);
+
         return [
             ...$this->creationData(),
             'sale' => $sale,
@@ -244,6 +246,12 @@ class NurserySaleService
                 ->lockForUpdate()
                 ->firstOrFail();
 
+            if ($sale->status === 'completed') {
+                throw ValidationException::withMessages([
+                    'sale' => 'Completed sales cannot be edited.',
+                ]);
+            }
+
             $details = [];
 
             if (array_key_exists('user_id', $data)) {
@@ -317,6 +325,12 @@ class NurserySaleService
                 ->lockForUpdate()
                 ->firstOrFail();
 
+            if ($sale->status === 'completed') {
+                throw ValidationException::withMessages([
+                    'sale' => 'Completed sales cannot be deleted.',
+                ]);
+            }
+
             $sale->delete();
         });
     }
@@ -334,7 +348,9 @@ class NurserySaleService
                 ]);
             }
 
-            $sale->delete();
+            throw ValidationException::withMessages([
+                'sale' => 'Completed orders cannot be deleted.',
+            ]);
         });
     }
 

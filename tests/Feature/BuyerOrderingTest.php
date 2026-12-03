@@ -334,7 +334,7 @@ class BuyerOrderingTest extends TestCase
         ]);
     }
 
-    public function test_buyers_can_delete_only_their_own_completed_orders(): void
+    public function test_buyers_cannot_delete_completed_orders(): void
     {
         $buyer = User::factory()->create(['role' => 'buyer']);
         $otherBuyer = User::factory()->create(['role' => 'buyer']);
@@ -363,10 +363,13 @@ class BuyerOrderingTest extends TestCase
 
         $this->actingAs($buyer)
             ->delete(route('buyer.orders.destroy', $sale))
-            ->assertRedirect(route('nursery-sales.index'));
+            ->assertSessionHasErrors('sale');
 
-        $this->assertDatabaseMissing('nursery_sales', ['id' => $sale->id]);
-        $this->assertDatabaseMissing('sale_items', ['nursery_sale_id' => $sale->id]);
+        $this->assertDatabaseHas('nursery_sales', [
+            'id' => $sale->id,
+            'status' => 'completed',
+        ]);
+        $this->assertDatabaseHas('sale_items', ['nursery_sale_id' => $sale->id]);
     }
 
     public function test_buyers_cannot_delete_orders_that_are_not_completed(): void

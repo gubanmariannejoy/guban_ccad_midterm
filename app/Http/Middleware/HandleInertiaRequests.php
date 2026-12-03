@@ -2,6 +2,7 @@
 
 namespace App\Http\Middleware;
 
+use App\Models\User;
 use Illuminate\Foundation\Inspiring;
 use Illuminate\Http\Request;
 use Inertia\Middleware;
@@ -45,6 +46,9 @@ class HandleInertiaRequests extends Middleware
             'auth' => [
                 'user' => $request->user(),
             ],
+            'pendingBuyerApprovals' => fn () => $request->user()?->isAdmin()
+                ? User::query()->where('role', 'buyer')->where('is_approved', false)->count()
+                : 0,
         ]);
     }
 }

@@ -13,7 +13,7 @@ class BuyerService
     {
         $buyers = User::query()
             ->where('role', 'buyer')
-            ->select(['id', 'name', 'email', 'contact_no'])
+            ->select(['id', 'name', 'email', 'contact_no', 'is_approved'])
             ->withCount('sales')
             ->orderBy('name')
             ->paginate(15);

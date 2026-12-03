@@ -111,7 +111,7 @@ export default function NurserySalesIndex({ sales }: { sales: NurserySalesPage }
                                     <td className="px-4 py-4 capitalize">{sale.status}</td>
                                     <td className="px-4 py-4">
                                         <div className="flex flex-wrap items-center gap-2">
-                                            {isAdmin && (
+                                            {isAdmin && sale.status !== 'completed' && (
                                                 <Button size="sm" variant="outline" asChild>
                                                     <Link href={route('nursery-sales.edit', sale.id)}>Edit</Link>
                                                 </Button>
@@ -156,7 +156,7 @@ export default function NurserySalesIndex({ sales }: { sales: NurserySalesPage }
                                                     </Link>
                                                 </>
                                             )}
-                                            {isAdmin && (
+                                            {isAdmin && sale.status !== 'completed' && (
                                                 <Button
                                                     size="sm"
                                                     variant="destructive"
@@ -179,19 +179,6 @@ export default function NurserySalesIndex({ sales }: { sales: NurserySalesPage }
                                                 >
                                                     Cancel
                                                 </Link>
-                                            )}
-                                            {!isAdmin && sale.status === 'completed' && (
-                                                <Button
-                                                    size="sm"
-                                                    variant="destructive"
-                                                    onClick={() => {
-                                                        if (window.confirm(`Delete completed order #${sale.id}?`)) {
-                                                            router.delete(route('buyer.orders.destroy', sale.id));
-                                                        }
-                                                    }}
-                                                >
-                                                    Delete
-                                                </Button>
                                             )}
                                         </div>
                                     </td>

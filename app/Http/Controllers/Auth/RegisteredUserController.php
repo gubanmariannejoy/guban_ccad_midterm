@@ -4,11 +4,12 @@ namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
 use App\Models\User;
+use App\Notifications\NewBuyerRegistrationNotification;
 use Illuminate\Auth\Events\Registered;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Notification;
 use Illuminate\Validation\Rules;
 use Inertia\Inertia;
 use Inertia\Response;
@@ -40,12 +41,15 @@ class RegisteredUserController extends Controller
             'name' => $request->name,
             'email' => $request->email,
             'password' => Hash::make($request->password),
+            'role' => 'buyer',
+            'is_approved' => false,
         ]);
 
         event(new Registered($user));
 
-        Auth::login($user);
+        $admins = User::where('role', 'admin')->get();
+        Notification::send($admins, new NewBuyerRegistrationNotification($user));
 
-        return to_route('dashboard');
+        return to_route('login')->with('status', 'Your account is awaiting admin approval. You will be able to log in once it has been approved.');
     }
 }

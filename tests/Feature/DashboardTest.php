@@ -61,6 +61,24 @@ class DashboardTest extends TestCase
             );
     }
 
+    public function test_only_admins_see_the_pending_buyer_approval_count(): void
+    {
+        User::factory()->create([
+            'role' => 'buyer',
+            'is_approved' => false,
+        ]);
+        $admin = User::factory()->create(['role' => 'admin']);
+        $buyer = User::factory()->create(['role' => 'buyer']);
+
+        $this->actingAs($admin)
+            ->get(route('dashboard'))
+            ->assertInertia(fn ($page) => $page->where('pendingBuyerApprovals', 1));
+
+        $this->actingAs($buyer)
+            ->get(route('dashboard'))
+            ->assertInertia(fn ($page) => $page->where('pendingBuyerApprovals', 0));
+    }
+
     public function test_buyers_cannot_access_admin_pages()
     {
         $this->actingAs(User::factory()->create());

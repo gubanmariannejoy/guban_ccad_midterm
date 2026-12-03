@@ -33,7 +33,11 @@ export default function Register() {
     };
 
     return (
-        <AuthLayout title="Create an account" description="Enter your details below to create your account" showLogo={false}>
+        <AuthLayout
+            title="Create an account"
+            description="Create an account to shop. An admin must approve it before you can log in."
+            showLogo={false}
+        >
             <Head title="Register" />
             <form className="flex flex-col gap-6" onSubmit={submit}>
                 <div className="grid gap-6">

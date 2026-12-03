@@ -19,7 +19,7 @@ class StoreNurserySaleRequest extends FormRequest
 
             'payment_method' => [
                 'required',
-                Rule::in(['Cash', 'GCash']),
+                Rule::in(['Cash']),
             ],
 
             'discount_rate' => 'required|numeric|between:0,1',
