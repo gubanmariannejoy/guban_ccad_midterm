@@ -336,10 +336,20 @@ class NurserySaleTest extends TestCase
                 'plant_species_id' => $plant->id,
                 'quantity_bought' => 3,
             ]],
+        ])->assertSessionHasErrors('payment_method');
+
+        $this->put(route('nursery-sales.update', $sale->id), [
+            'user_id' => $buyer->id,
+            'payment_method' => 'Cash',
+            'discount_rate' => 0.2,
+            'items' => [[
+                'plant_species_id' => $plant->id,
+                'quantity_bought' => 3,
+            ]],
         ])->assertRedirect(route('nursery-sales.index'));
 
         $sale->refresh();
-        $this->assertSame('GCash', $sale->payment_method);
+        $this->assertSame('Cash', $sale->payment_method);
         $this->assertSame('360.00', (string) $sale->total_amount);
 
         $this->delete(route('nursery-sales.destroy', $sale->id))
@@ -379,7 +389,7 @@ class NurserySaleTest extends TestCase
 
         $this->put(route('nursery-sales.update', $sale->id), [
             'user_id' => $buyer->id,
-            'payment_method' => 'GCash',
+            'payment_method' => 'Cash',
             'discount_rate' => 0.1,
             'items' => [[
                 'plant_species_id' => $plant->id,

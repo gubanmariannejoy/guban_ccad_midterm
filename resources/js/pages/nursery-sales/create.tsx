@@ -53,7 +53,7 @@ export default function CreateNurserySale({ buyers, plants, sale }: { buyers: Bu
     const dispatchDateRef = useRef<HTMLInputElement>(null);
     const { data, setData, post, put, transform, processing, errors } = useForm<NurserySaleForm>({
         user_id: sale ? String(sale.user_id) : '',
-        payment_method: sale?.payment_method ?? 'Cash',
+        payment_method: 'Cash',
         discount_rate: sale?.discount_rate ?? '0',
         dispatch_date: sale?.dispatch_date?.slice(0, 10) ?? '',
         items: sale?.sale_items.map((item) => ({
@@ -119,7 +119,6 @@ export default function CreateNurserySale({ buyers, plants, sale }: { buyers: Bu
                             onChange={(event) => setData('payment_method', event.target.value)}
                         >
                             <option>Cash</option>
-                            {sale && <option>GCash</option>}
                         </select>
                         <InputError message={errors.payment_method} />
                     </div>

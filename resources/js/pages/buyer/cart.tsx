@@ -181,7 +181,6 @@ export default function BuyerCart({ items, buyer }: { items: CartItem[]; buyer: 
                                     onChange={(event) => form.setData('payment_method', event.target.value)}
                                 >
                                     <option>Cash</option>
-                                    <option>GCash</option>
                                 </select>
                                 <InputError message={form.errors.payment_method} />
                             </div>

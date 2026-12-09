@@ -129,10 +129,17 @@ class BuyerOrderingTest extends TestCase
         $this->post(route('buyer.checkout'), [
             'name' => $buyer->name,
             'contact_no' => '09158764715',
+            'payment_method' => 'GCash',
+        ])->assertSessionHasErrors('payment_method');
+
+        $this->post(route('buyer.checkout'), [
+            'name' => $buyer->name,
+            'contact_no' => '09158764715',
             'payment_method' => 'Cash',
         ])->assertRedirect(route('nursery-sales.index'));
 
         $this->assertSame('09158764715', $buyer->fresh()->contact_no);
+        $this->assertDatabaseCount('nursery_sales', 1);
         $this->assertDatabaseHas('nursery_sales', [
             'user_id' => $buyer->id,
             'buyer_contact_no' => '09158764715',

@@ -20,7 +20,7 @@ class UpdateNurserySaleRequest extends FormRequest
             'payment_method' => [
                 'sometimes',
                 'required',
-                Rule::in(['Cash', 'GCash']),
+                Rule::in(['Cash']),
             ],
 
             'discount_rate' => ['sometimes', 'required', 'numeric', 'between:0,1'],

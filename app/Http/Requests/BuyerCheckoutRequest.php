@@ -31,7 +31,7 @@ class BuyerCheckoutRequest extends FormRequest
             'name' => ['required', 'string', 'max:255'],
             'contact_no' => ['required', 'string', 'regex:/^09[0-9]{9}$/'],
             'address' => ['nullable', 'string', 'max:1000'],
-            'payment_method' => ['required', Rule::in(['Cash', 'GCash'])],
+            'payment_method' => ['required', Rule::in(['Cash'])],
             'dispatch_date' => ['nullable', 'date', 'after_or_equal:today', 'before_or_equal:2027-12-31'],
         ];
     }
