@@ -97,13 +97,9 @@ class NurserySaleController extends Controller
             ->with('success', 'Your order has been cancelled.');
     }
 
-    public function destroyForBuyer(Request $request, int|string $id): RedirectResponse
+    public function destroyForBuyer(Request $request, int|string $id): never
     {
         $this->service->deleteCompletedSaleForBuyer($id, $request->user());
-
-        return redirect()
-            ->route('nursery-sales.index')
-            ->with('success', 'Your completed order has been deleted.');
     }
 
     public function complete(int|string $id): RedirectResponse

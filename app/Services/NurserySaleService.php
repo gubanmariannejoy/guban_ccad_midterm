@@ -335,23 +335,19 @@ class NurserySaleService
         });
     }
 
-    public function deleteCompletedSaleForBuyer(int|string $id, User $buyer): void
+    public function deleteCompletedSaleForBuyer(int|string $id, User $buyer): never
     {
-        DB::transaction(function () use ($id, $buyer): void {
-            $sale = NurserySale::whereKey($id)
-                ->lockForUpdate()
-                ->firstOrFail();
+        $sale = NurserySale::findOrFail($id);
 
-            if ((int) $sale->user_id !== $buyer->id || $sale->status !== 'completed') {
-                throw ValidationException::withMessages([
-                    'sale' => 'Only your completed orders can be deleted.',
-                ]);
-            }
-
+        if ((int) $sale->user_id !== $buyer->id || $sale->status !== 'completed') {
             throw ValidationException::withMessages([
-                'sale' => 'Completed orders cannot be deleted.',
+                'sale' => 'Only your completed orders can be deleted.',
             ]);
-        });
+        }
+
+        throw ValidationException::withMessages([
+            'sale' => 'Completed orders cannot be deleted.',
+        ]);
     }
 
     private function sanitizeSaleData(array $data): array
