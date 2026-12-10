@@ -18,7 +18,7 @@ class PlantSpeciesController extends Controller
 
     public function index(): Response
     {
-        $plants = PlantSpecies::with('inventory') // need further optimization
+        $plants = PlantSpecies::with('inventory') 
             ->withCount('saleItems')
             ->latest()
             ->paginate(10);
