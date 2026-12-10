@@ -23,14 +23,14 @@ class NurserySaleService
 
         return [
             'buyers' => $buyers,
-            'plants' => PlantSpecies::with('inventory')// need further optimization
+            'plants' => PlantSpecies::with('inventory')
                 ->orderBy('plant_name')
                 ->get(['id', 'plant_name', 'unit_price']),
         ];
     }
     public function editData(int|string $id): array
     {
-        $sale = NurserySale::with('saleItems') // need further optimization
+        $sale = NurserySale::with('saleItems') 
             ->findOrFail($id);
 
         abort_if($sale->status === 'completed', 404);
@@ -88,7 +88,7 @@ class NurserySaleService
                 'total_amount' => $total,
             ]);
 
-            return $sale->load(['buyer', 'saleItems.plantSpecies']);// need further optimization
+            return $sale->load(['buyer', 'saleItems.plantSpecies']);
         });
     }
 
