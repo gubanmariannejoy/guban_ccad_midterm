@@ -46,6 +46,34 @@ class NurserySaleTest extends TestCase
         $this->assertSame('135.00', (string) $sale->fresh()->total_amount);
     }
 
+    public function test_migration_recalculates_zero_sale_totals_from_saved_items(): void
+    {
+        $buyer = $this->createBuyer();
+        $plant = PlantSpecies::create([
+            'plant_name' => 'Rose',
+            'botanical_name' => 'Rosa rubiginosa',
+            'pot_size' => 'S-10cm',
+            'unit_price' => 150,
+        ]);
+        $sale = NurserySale::create([
+            'user_id' => $buyer->id,
+            'payment_method' => 'Cash',
+            'discount_rate' => 0.10,
+            'total_amount' => 0,
+            'status' => 'pending',
+        ]);
+        $sale->saleItems()->create([
+            'plant_species_id' => $plant->id,
+            'quantity_bought' => 2,
+            'unit_price' => 150,
+        ]);
+
+        $migration = require database_path('migrations/2026_12_10_124000_recalculate_nursery_sale_totals.php');
+        $migration->up();
+
+        $this->assertSame('270.00', (string) $sale->fresh()->total_amount);
+    }
+
     public function test_nursery_sales_index_handles_sales_without_a_linked_buyer_account(): void
     {
         $this->withoutVite();
