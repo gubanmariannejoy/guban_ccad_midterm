@@ -19,7 +19,7 @@ class NurserySaleController extends Controller
 
     public function index(Request $request): Response
     {
-        $query = NurserySale::with(['buyer', 'saleItems.plantSpecies']) // need further optimization
+        $query = NurserySale::with(['buyer', 'saleItems.plantSpecies']) 
             ->withCount('saleItems')
             ->latest();
 
